@@ -14,33 +14,21 @@
     <p id="result"></p>
 
     <script>
-const ws = new WebSocket("ws://" + location.host)
-
-ws.onopen = () =>{
-    console.log("INDEX.HTML IS CONNECTED")
-}
-
-ws.onmessage = (event) =>{
-    document.getElementById("result").textContent = event.data;
-}
-
 async function sendMSG() {
+    const msg = document.getElementById("message").value;
+    const result = document.getElementById("result");
+    result.textContent = "Thinking...";
 
-    let msg = document.getElementById("message").value;
-
-    let response = await fetch("/ask", {
+    try {
+      const response = await fetch("/ask", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ message: msg })
-    });
-
-    let data = await response.text();
-
-    console.log(data);
-
-    document.getElementById("result").textContent = event.data;
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg }),
+      });
+      result.textContent = await response.text();
+    } catch (e) {
+      result.textContent = "Error, try again.";
+    }
 }
 
     </script>
