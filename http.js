@@ -62,10 +62,9 @@ if (!response.ok) {
 
 const result = await response.json()
 const reply = result.choices[0].message.content;
-
-
-server.emit("groqReply", reply);
-
+ 
+res.writeHead(200, { "Content-Type": "text/plain" });
+res.end(reply);
 }
 
 catch(err){
