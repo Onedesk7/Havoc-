@@ -12,6 +12,94 @@
     <button id="btn" onclick="sendMSG()">ASK</button>
 
     <p id="result"></p>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Manrope:wght@400;700&display=swap');
+
+:root {
+    --bg: #160f2e;
+    --panel: #241a47;
+    --text: #f3efff;
+    --muted: #a99fd0;
+    --accent: #ffb547;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    font-family: 'Manrope', system-ui, sans-serif;
+    color: var(--text);
+    background: radial-gradient(ellipse at 50% 110%, #5b2a86 0%, var(--bg) 65%) fixed;
+}
+
+h2 {
+    max-width: 16ch;
+    margin-bottom: 40px;
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: clamp(1.8rem, 6vw, 3.6rem);
+    line-height: 1.2;
+}
+
+#message {
+    width: min(100%, 560px);
+    padding: 18px 24px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--panel);
+    border: 2px solid #4a3a80;
+    border-radius: 16px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#message:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(255, 181, 71, .25);
+}
+
+#btn {
+    margin-top: 16px;
+    padding: 14px 48px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .15s, filter .15s;
+}
+
+#btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+#btn:active { transform: translateY(0); }
+#btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+#result {
+    width: min(100%, 560px);
+    margin-top: 32px;
+    padding: 20px;
+    line-height: 1.7;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--panel);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+}
+
+#result:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+</style>
 
     <script>
 async function sendMSG() {
