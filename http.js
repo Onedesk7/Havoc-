@@ -45,10 +45,12 @@ const message = data.message;
 },
 body : JSON.stringify({
  model: "openai/gpt-oss-120b",
- messages : [{
- role : "user",
-content : message
-}]
+ messages : [{role : "system",
+content : "Your Name Is Dragon"},
+{role : "system",
+content : "You was built by a project Havoc. The founder of Havoc is Kabir Khandare"},
+{ role : "user",
+content : message}]
 })
 }
 );
