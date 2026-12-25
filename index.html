@@ -5,13 +5,15 @@
 </head>
 <body>
 
-    <h2>AI THAT BUILTS GENERATION</h2>
-
-    <input id="message" type="text">
-
-    <button id="btn" onclick="sendMSG()">ASK</button>
-
+<div id="chat">
+    <h2>AI THAT BUILDS GENERATIONS</h2>
     <p id="result"></p>
+</div>
+
+<div id="bar">
+    <input id="message" type="text" placeholder="Ask anything">
+    <button id="btn" onclick="sendMSG()">ASK</button>
+</div>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Manrope:wght@400;700&display=swap');
 
@@ -99,7 +101,27 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
 }
+body { height: 100vh; height: 100dvh; min-height: 0; justify-content: flex-start; }
+
+#chat {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#chat h2 { margin-top: auto; }
+#result:empty { margin: 0; }
+#chat::after { content: ""; margin-bottom: auto; }
+
+#bar { display: flex; gap: 8px; width: min(100%, 560px); padding-top: 12px; }
+#message { flex: 1; min-width: 0; }
+#btn { margin-top: 0; padding: 14px 24px; }
+
 </style>
+
 
     <script>
 async function sendMSG() {
