@@ -135,7 +135,7 @@ async function sendMSG() {
     const msg = document.getElementById("message").value;
     const result = document.getElementById("result");
     result.textContent = "Thinking...";
-    message. value="";
+    msg.value="";
     try {
       const response = await fetch("/ask", {
         method: "POST",
