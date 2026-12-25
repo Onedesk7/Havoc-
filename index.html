@@ -14,7 +14,7 @@
     <input id="message" type="text" placeholder="Ask anything">
     <button id="btn" onclick="sendMSG()">ASK</button>
 </div>
-message.value = "";
+
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Manrope:wght@400;700&display=swap');
@@ -135,7 +135,7 @@ async function sendMSG() {
     const msg = document.getElementById("message").value;
     const result = document.getElementById("result");
     result.textContent = "Thinking...";
-
+    message. value="";
     try {
       const response = await fetch("/ask", {
         method: "POST",
