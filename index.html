@@ -136,6 +136,7 @@ async function sendMSG() {
     const result = document.getElementById("result");
     result.textContent = "Thinking...";
     msg.value="";
+localStorage. setItem("msg", msg. value)
     try {
       const response = await fetch("/ask", {
         method: "POST",
