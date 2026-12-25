@@ -132,14 +132,16 @@ body { padding: 16px; }
 
     <script>
 async function sendMSG() {
-    const input = document.getElementById("message").value;
+    const input = document.getElementById("message");
 
     const result = document.getElementById("result");
 
     result.textContent = "Thinking...";
-    input.value="";
+    
+const msg = input.value;
+msg. value = "";
 
-localStorage. setItem("msg", msg. value)
+localStorage. setItem("msg", msg)
     try {
       const response = await fetch("/ask", {
         method: "POST",
