@@ -104,6 +104,25 @@ h2 {
     * { transition: none !important; }
 }
 
+body { height: 100vh; height: 100dvh; min-height: 0; justify-content: flex-start; }
+
+#chat {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#chat h2 { margin-top: auto; }
+#result:empty { margin: 0; }
+#chat::after { content: ""; margin-bottom: auto; }
+
+#bar { display: flex; gap: 8px; width: min(100%, 560px); padding-top: 12px; }
+#message { flex: 1; min-width: 0; }
+#btn { margin-top: 0; padding: 14px 24px; }
+
 </style>
 
 
